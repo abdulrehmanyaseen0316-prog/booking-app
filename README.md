@@ -46,6 +46,17 @@ The Node server serves both the API and the built app on `PORT`. Host it anywher
 Set `FIREBASE_PROJECT_ID` and provide the service account credentials on the host. Serve over HTTPS and add your domain
 under Authentication → Settings → Authorized domains.
 
+## Deploy to Vercel
+
+Import the repository in Vercel with the repository root as the project root. The included `vercel.json` builds
+the React app and routes `/api` requests to the Express API.
+
+In the Vercel project's environment variables, set `FIREBASE_PROJECT_ID` to `ticket-booking-app-384d9` and
+`FIREBASE_SERVICE_ACCOUNT_JSON` to the complete service-account JSON from Firebase. Add these variables to
+Production and Preview as needed, then redeploy. Keep the service-account JSON in Vercel's encrypted environment
+variables only; never commit it or add it to a client-side `VITE_` variable. Also add the deployed Vercel domain
+under Firebase Authentication → Settings → Authorized domains.
+
 ## Tests
 
 ```bash
